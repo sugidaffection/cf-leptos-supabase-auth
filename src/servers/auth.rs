@@ -20,6 +20,7 @@ use validator::Validate;
 use crate::models::{LoginRequest, RegisterRequest, User};
 
 #[server(LoginWithEmailAndPassword, "/api")]
+#[cfg_attr(feature = "worker", worker::send)]
 pub async fn login_with_email_and_password(req: LoginRequest) -> Result<User, ServerFnError> {
     // Validate the request
     if let Err(validation_errors) = req.validate() {
@@ -116,6 +117,7 @@ pub async fn login_with_email_and_password(req: LoginRequest) -> Result<User, Se
 }
 
 #[server(RegisterWithEmailAndPassword, "/api")]
+#[cfg_attr(feature = "worker", worker::send)]
 pub async fn register_with_email_and_password(req: RegisterRequest) -> Result<User, ServerFnError> {
     // Validate the request
     if let Err(validation_errors) = req.validate() {
@@ -217,6 +219,7 @@ pub async fn register_with_email_and_password(req: RegisterRequest) -> Result<Us
 }
 
 #[server(GetUser, "/api")]
+#[cfg_attr(feature = "worker", worker::send)]
 pub async fn get_user() -> Result<User, ServerFnError> {
     logging::log!("Getting user");
     #[cfg(feature = "tokio")]
@@ -270,6 +273,7 @@ pub async fn get_user() -> Result<User, ServerFnError> {
 }
 
 #[server(Logout, "/api")]
+#[cfg_attr(feature = "worker", worker::send)]
 pub async fn logout() -> Result<(), ServerFnError> {
     #[cfg(feature = "tokio")]
     sleep(Duration::from_millis(300)).await;

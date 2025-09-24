@@ -3,5 +3,10 @@
         "ssr",
         "tokio",
         "worker"
+    ],
+    "rust-analyzer.rustfmt.overrideCommand": [
+        "leptosfmt",
+        "--stdin",
+        "--rustfmt"
     ]
 }

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "daisyui": "^5.1.14",
+    "wrangler": "^4.39.0"
+  }
+}

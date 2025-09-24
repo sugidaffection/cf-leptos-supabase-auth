@@ -1,0 +1,14 @@
+name = "cf-leptos-supabase-auth"
+main = "build/index.js"
+compatibility_date = "2025-09-24"
+
+[build]
+command = "node build.js"
+
+[assets]
+directory = "./target/site"
+
+[vars]
+SUPABASE_API_KEY = ""
+SUPABASE_JWT_SECRET = ""
+SUPABASE_PROJECT_URL = ""
